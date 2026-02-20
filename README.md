@@ -30,7 +30,7 @@ El sistema está dividido en backend y frontend, manteniendo una separación cla
 
 🔹 Backend
 
-Java 17
+Java 8
 
 Spring Boot
 
@@ -48,9 +48,7 @@ Mapper
 
 DTOs para requests y responses
 
-Manejo de excepciones personalizadas
-
-Uso de transacciones para operaciones críticas
+Manejo de excepciones 
 
 🔹 Frontend
 
@@ -60,9 +58,7 @@ Standalone Components
 
 TypeScript
 
-Reactive Forms
-
-Bootstrap 5
+Bootstrap 
 
 Consumo de API REST
 
@@ -78,16 +74,6 @@ Almacena los datos del estudiante.
 🔄 PRESTAMO
 
 Registra los préstamos realizados entre libros y estudiantes.
-
-Características del modelo:
-
-Llaves primarias con IDENTITY
-
-Llaves foráneas para integridad referencial
-
-Estados controlados mediante lógica de negocio
-
-Índices para mejorar el rendimiento
 
 🔌 Endpoints Principales
 📘 Libros
