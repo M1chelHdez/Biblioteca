@@ -1,0 +1,100 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h3 class="m-0">Préstamos</h3>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Nuevo préstamo</h5>
+
+        <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+        <form [formGroup]="form" (ngSubmit)="prestar()">
+          <div class="mb-2">
+            <label class="form-label" for="estudiante">Estudiante</label>
+            <select id="estudiante" class="form-select" formControlName="estudianteId">
+              <option [ngValue]="null">Seleccione...</option>
+              <option *ngFor="let e of estudiantes" [ngValue]="e.id">
+                {{ e.matricula }} - {{ e.nombre }}
+              </option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="libro">Libro</label>
+            <select id="libro" class="form-select" formControlName="libroId">
+              <option [ngValue]="null">Seleccione...</option>
+              <option *ngFor="let l of libros" [ngValue]="l.id">
+                {{ l.titulo }} ({{ l.isbn }})
+              </option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary w-100" [disabled]="form.invalid">
+            Prestar
+          </button>
+        </form>
+
+        <div class="form-text mt-2">
+          Se registra un préstamo por libro
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-body">
+        <table class="table table-sm align-middle">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Libro</th>
+              <th>Estudiante</th>
+              <th>Vence</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let p of prestamos">
+              <td>{{ p.id }}</td>
+
+              <td>
+                <div class="fw-semibold">{{ p.libroTitulo || ('Libro #' + p.libroId) }}</div>
+                <div class="text-muted small">{{ p.libroIsbn || '' }}</div>
+              </td>
+
+              <td>
+                <div class="fw-semibold">{{ p.estudianteNombre || ('Estudiante #' + p.estudianteId) }}</div>
+                <div class="text-muted small">{{ p.estudianteMatricula || '' }}</div>
+              </td>
+
+              <td>{{ p.fechaVencimiento | date:'yyyy-MM-dd' }}</td>
+
+              <td>
+                <span class="badge" [ngClass]="p.estado==='ACTIVO' ? 'bg-success' : 'bg-secondary'">
+                  {{ p.estado }}
+                </span>
+              </td>
+
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-danger"
+                        *ngIf="p.estado==='ACTIVO'"
+                        (click)="devolver(p.id)">
+                  Devolver
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="prestamos.length === 0">
+              <td colspan="6" class="text-center text-muted">Sin préstamos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

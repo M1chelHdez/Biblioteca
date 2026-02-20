@@ -1,0 +1,109 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h3 class="m-0">Libros</h3>
+  <button class="btn btn-primary" (click)="modoCrear()">Nuevo libro</button>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="row g-2">
+      <div class="col-md-8">
+        <input class="form-control"
+               placeholder="Buscar por título, autor o ISBN"
+               [value]="search"
+               (input)="search = $any($event.target).value; load()"/>
+      </div>
+      <div class="col-md-4">
+        <button class="btn btn-outline-secondary w-100" (click)="load()">Buscar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-body">
+        <table class="table table-sm align-middle">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ISBN</th>
+              <th>Título</th>
+              <th>Autor</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let l of libros">
+              <td>{{l.id}}</td>
+              <td>{{l.isbn}}</td>
+              <td>{{l.titulo}}</td>
+              <td>{{l.autor}}</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary me-2" (click)="select(l)">Ver</button>
+                <button class="btn btn-sm btn-outline-secondary" (click)="modoEditar(l)">Editar</button>
+              </td>
+            </tr>
+
+            <tr *ngIf="libros.length === 0">
+              <td colspan="5" class="text-center text-muted">Sin resultados</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card mb-3" *ngIf="selected as s">
+      <div class="card-body">
+        <h5 class="card-title mb-2">Detalle</h5>
+        <div><strong>ID:</strong> {{s.id}}</div>
+        <div><strong>ISBN:</strong> {{s.isbn}}</div>
+        <div><strong>Título:</strong> {{s.titulo}}</div>
+        <div><strong>Autor:</strong> {{s.autor}}</div>
+        <div><strong>Editorial:</strong> {{s.editorial || '-'}}</div>
+        <div><strong>Año:</strong> {{s.anio || '-'}}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">{{formMode === 'create' ? 'Nuevo libro' : 'Editar libro'}}</h5>
+
+        <div class="alert alert-danger" *ngIf="error">{{error}}</div>
+
+        <form [formGroup]="form" (ngSubmit)="save()">
+          <div class="mb-2" *ngIf="formMode==='create'">
+            <label class="form-label" for="isbn">ISBN</label>
+            <input id="isbn" class="form-control" formControlName="isbn">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label" for="titulo">Título</label>
+            <input id="titulo" class="form-control" formControlName="titulo">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label" for="autor">Autor</label>
+            <input id="autor" class="form-control" formControlName="autor">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label" for="editorial">Editorial</label>
+            <input id="editorial" class="form-control" formControlName="editorial">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="anio">Año</label>
+            <input id="anio" type="number" class="form-control" formControlName="anio">
+          </div>
+
+          <button class="btn btn-primary w-100" [disabled]="form.invalid">
+            {{formMode==='create' ? 'Crear' : 'Actualizar'}}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

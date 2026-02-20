@@ -1,0 +1,13 @@
+INSERT INTO LIBRO (ISBN, TITULO, AUTOR, EDITORIAL, ANIO)
+VALUES ('9780134685991', 'Effective Java', 'Joshua Bloch', 'Addison-Wesley', 2018);
+
+INSERT INTO LIBRO (ISBN, TITULO, AUTOR, EDITORIAL, ANIO)
+VALUES ('9781491950357', 'Spring in Action', 'Craig Walls', 'Manning', 2018);
+
+INSERT INTO ESTUDIANTE (MATRICULA, NOMBRE, EMAIL)
+VALUES ('A20240001', 'Juan Pérez', 'juan.perez@mail.com');
+
+INSERT INTO ESTUDIANTE (MATRICULA, NOMBRE, EMAIL)
+VALUES ('A20240002', 'María López', 'maria.lopez@mail.com');
+
+COMMIT;
